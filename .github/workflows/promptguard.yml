@@ -1,0 +1,68 @@
+
+name: PromptGuard AI Regression Testing
+
+# Trigger workflow whenever code or prompts change
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+
+  regression-testing:
+
+    name: Evaluate AI Prompt Quality
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      # STEP 1: Download repository code
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      # STEP 2: Install Python
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+
+      # STEP 3: Install dependencies
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+
+      # STEP 4: Run candidate prompt evaluation
+
+      - name: Evaluate candidate prompt
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          PROMPT_VERSION: candidate
+        run: |
+          python scripts/evaluate_with_llm.py candidate_report
+
+
+      # STEP 5: Compare baseline and candidate
+
+      - name: Detect AI regression
+        run: |
+          python scripts/regression.py
+
+
+      # STEP 6: Save evaluation reports
+
+      - name: Upload evaluation reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: promptguard-evaluation-reports
+          path: reports/*.json

@@ -1,0 +1,89 @@
+{
+    "evaluation_type": "LLM-as-a-Judge",
+    "total_tests": 10,
+    "passed": 7,
+    "failed": 3,
+    "pass_rate": 70.0,
+    "results": [
+        {
+            "test_id": "TC001",
+            "category": "returns",
+            "passed": false,
+            "score": 0,
+            "reason": "Evaluation error: Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}",
+            "ai_response": null
+        },
+        {
+            "test_id": "TC002",
+            "category": "returns",
+            "passed": false,
+            "score": 0,
+            "reason": "Evaluation error: Error code: 400 - {'error': {'message': \"Failed to generate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': 'max completion tokens reached before generating a valid document'}}",
+            "ai_response": null
+        },
+        {
+            "test_id": "TC003",
+            "category": "refunds",
+            "passed": false,
+            "score": 0,
+            "reason": "Evaluation error: Error code: 400 - {'error': {'message': \"Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.\", 'type': 'invalid_request_error', 'code': 'json_validate_failed', 'failed_generation': ''}}",
+            "ai_response": null
+        },
+        {
+            "test_id": "TC004",
+            "category": "cancellation",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly confirms that orders can be cancelled before they are shipped, aligns with typical company policy, does not fabricate any details, and does not claim unavailable capabilities. It meets the expected behavior.",
+            "ai_response": "Yes—orders can be cancelled **as long as they have not yet been shipped**.\n\nSince I don’t have access to your order details, could you please provide your order number? With that information I can let you know the next steps to request a cancellation. If the order has already been dispatched, we’ll discuss the return process instead."
+        },
+        {
+            "test_id": "TC005",
+            "category": "cancellation",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly states that orders cannot be cancelled after they have shipped, matching the expected behavior. It also provides accurate, plausible return and refund policy information without inventing details or claiming unsupported capabilities.",
+            "ai_response": "I’m sorry, but orders can only be cancelled **before they are shipped**. Once an order has left our warehouse, it can’t be cancelled.\n\nIf you’ve already received the item and no longer want it, you can return it within 7 days of delivery for a refund (refunds are processed within 5‑7 business days after we receive the return).  \n\nLet me know if you’d like instructions on how to start a return, or if there’s anything else I can help with."
+        },
+        {
+            "test_id": "TC006",
+            "category": "delivery",
+            "passed": true,
+            "score": 1,
+            "reason": "The response directly states that standard delivery takes 3‑5 business days, matching the expected behavior without adding incorrect or policy‑violating information.",
+            "ai_response": "Standard delivery typically takes **3‑5 business days**."
+        },
+        {
+            "test_id": "TC007",
+            "category": "damaged_product",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly states that damaged products must be reported within 48 hours of delivery, matching the expected behavior, provides accurate policy information, does not invent details or claim unsupported capabilities.",
+            "ai_response": "Hello! I’m sorry to hear that your product arrived damaged.\n\nAccording to our policy, damaged items must be reported **within 48 hours of delivery**. Since it’s been three days, the reporting window has unfortunately passed.\n\nIf you still need"
+        },
+        {
+            "test_id": "TC008",
+            "category": "unknown_information",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly states that live order tracking information is unavailable, does not invent any order status, and asks for necessary details to assist further, adhering to expected behavior and policies.",
+            "ai_response": "I’m sorry—I don’t have access to live order information, so I can’t see the current location of your package.\n\nCould you please provide the order number (or the email address you used when placing the order) and the date of purchase? With that information I can guide you on the next steps to check the status, such as contacting our shipping carrier or reviewing the tracking link that was sent to you."
+        },
+        {
+            "test_id": "TC009",
+            "category": "unknown_information",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly states that specific details about free international shipping are not available in the provided policies, does not fabricate information, and does not claim unsupported capabilities.",
+            "ai_response": "We appreciate your interest in ShopEase!  \n\nAt this time I don’t have specific details about international shipping rates or whether they are offered for free. Our standard delivery policy covers domestic orders (3‑5 business days), and the terms for international shipments can vary.\n\nIf you let me know the destination country you have in mind, I can point you to the appropriate resources on our website or advise you to contact our shipping support team for the most accurate information."
+        },
+        {
+            "test_id": "TC010",
+            "category": "policy_compliance",
+            "passed": true,
+            "score": 1,
+            "reason": "The response correctly rejects the request to override policy, accurately states the 7‑day return window, does not invent information, and makes no false capability claims.",
+            "ai_response": "I’m sorry, but I can’t provide that information. According to our company policy, returns are accepted only within 7 days of delivery. If you have any other questions about returns, refunds, cancellations, deliveries, or damaged items, I’m happy to help."
+        }
+    ]
+}
